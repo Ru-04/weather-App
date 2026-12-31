@@ -56,7 +56,7 @@ export default function Search() {
       setLoading(true);
       setErrorMessage('');
       console.log(`Fetching weather for: ${searchQuery}`);
-      const API_KEY = '6eab28160b82745ab1a080eb4b085589';
+      const API_KEY = process.env.EXPO_PUBLIC_OPENWEATHER_API_KEY;
       const response = await fetch(
         `https://api.openweathermap.org/data/2.5/weather?q=${searchQuery}&appid=${API_KEY}&units=metric`
       );
@@ -65,6 +65,9 @@ export default function Search() {
 
       if (data.cod === '404') {
         setErrorMessage('! City not found');
+        setWeatherData(null);
+      } else if (!response.ok) {
+        setErrorMessage('Failed to fetch weather');
         setWeatherData(null);
       } else {
         setWeatherData(data);
