@@ -1,50 +1,73 @@
-# Welcome to your Expo app 👋
+# Weather App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## Overview
 
-## Get started
+A React Native (Expo) app that shows the current weather for where you are, or for any city you search, using OpenWeatherMap.
 
-1. Install dependencies
+## Features
 
-   ```bash
-   npm install
-   ```
+- **Home:** asks for location permission, then shows temperature, "feels like", humidity, wind and a description, with a background and icon that match the conditions
+- **Search:** temperature and humidity for a city, with a "City not found" message
 
-2. Start the app
+## Technology stack
 
-   ```bash
-   npx expo start
-   ```
+Expo SDK 53, React Native 0.79, TypeScript, Expo Router, `expo-location`, `expo-linear-gradient` and the OpenWeatherMap current weather API.
 
-In the output, you'll find options to open the app in a
+## How it works
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+The Home tab reads the device position with `expo-location` and requests the weather for those coordinates in metric units. The Search tab sends the city name to the same API. The first value in the response's `weather` list picks the colours and icon.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Project structure
 
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```text
+app/
+  _layout.tsx
+  (tabs)/_layout.tsx   tab bar
+  (tabs)/home.tsx      weather for the current location
+  (tabs)/Search.tsx    city search
+components/  constants/  hooks/  assets/
+.env.example           API key variable
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Installation
 
-## Learn more
+Needs Node.js 20.19 or later and a free [OpenWeatherMap API key](https://home.openweathermap.org/api_keys).
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+git clone https://github.com/Ru-04/weather-App.git
+cd weather-App
+npm install
+cp .env.example .env      # Windows: copy .env.example .env
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Put your key in `.env`:
 
-## Join the community
+```text
+EXPO_PUBLIC_OPENWEATHER_API_KEY=your_key
+```
 
-Join our community of developers creating universal apps.
+## Running
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+npx expo start
+```
+
+Scan the QR code with Expo Go, or press `a`, `i` or `w`. Restart the server after changing `.env`.
+
+## Testing
+
+There are no automated tests. The TypeScript check passes and an Android bundle exports. Live API calls and behaviour on a device have not been tested.
+
+## Limitations
+
+- `EXPO_PUBLIC_` values are compiled into the app, so the key can be extracted from a built copy. A production app should call the API through its own server.
+- Current conditions only: no forecast, caching or offline mode.
+
+## Future improvements
+
+- Show a short forecast.
+- Cache the last result for use offline.
+
+## Author
+
+GitHub: https://github.com/Ru-04
