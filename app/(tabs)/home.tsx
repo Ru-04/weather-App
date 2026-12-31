@@ -83,8 +83,9 @@ export default function home() {
 
     try {
       const response = await fetch(
-        `https://api.openweathermap.org/data/2.5/weather?lat=${location.coords.latitude}&lon=${location.coords.longitude}&units=metric&appid=6eab28160b82745ab1a080eb4b085589`
+        `https://api.openweathermap.org/data/2.5/weather?lat=${location.coords.latitude}&lon=${location.coords.longitude}&units=metric&appid=${process.env.EXPO_PUBLIC_OPENWEATHER_API_KEY}`
       );
+      if (!response.ok) throw new Error(`OpenWeatherMap returned ${response.status}`);
       const data = await response.json();
       console.log('Weather data:', data);
       setWeather(data);
